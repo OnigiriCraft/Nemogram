@@ -9,6 +9,6 @@ directory = "./public"
 binding = "ASSETS"
 
 [vars]
-NEMOTRON_MODEL = "nvidia/nemotron-3.5-ultra"
+NEMOTRON_MODEL = "nvidia/nemotron-3.5-super-vl-120b-a12b"
 ALLOWED_ORIGIN = "https://nemogram.onigiricraft.workers.dev"
 MAX_BYTES = "262144"
