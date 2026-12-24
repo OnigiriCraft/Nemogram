@@ -1,6 +1,8 @@
-name = "nemogram-api"
+name = "nemogram"
 main = "worker/src/index.js"
 compatibility_date = "2026-12-01"
+workers_dev = true
+preview_urls = true
 
 [vars]
 NEMOTRON_MODEL = "nvidia/nemotron-3.5-ultra"
