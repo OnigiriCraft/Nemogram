@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nemogram</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body class="min-h-screen bg-slate-950 text-slate-100 p-5 print:bg-white print:text-slate-900 print:p-0">
+  <main class="mx-auto max-w-4xl space-y-4 print:max-w-none">
+    <section class="rounded-xl border border-slate-800 bg-slate-900 p-5 space-y-4 print:hidden">
+      <div>
+        <h1 class="text-xl font-bold tracking-tight">Nemogram</h1>
+        <p class="text-sm text-slate-400">ファイルを選択して、脆弱性候補と潜在バグを監査します。</p>
+      </div>
+
+      <div class="grid gap-3 md:grid-cols-3">
+        <label class="flex flex-col gap-1.5 text-xs text-slate-400">
+          ファイル添付
+          <input
+            id="fileInput"
+            type="file"
+            accept=".js,.ts,.tsx,.jsx,.py,.cs,.cpp,.c,.h,.hpp,.go,.rs,.java,.kt,.php,.rb,.sh,.json,.yaml,.yml,.sql,.html,.css"
+            class="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-200 file:mr-3 file:rounded file:border-0 file:bg-sky-400 file:px-2.5 file:py-1 file:text-xs file:font-semibold file:text-slate-950"
+          />
+        </label>
+
+        <label class="flex flex-col gap-1.5 text-xs text-slate-400">
+          Worker API URL
+          <input
+            id="apiUrl"
+            type="url"
+            value="https://nemogram-api.example.workers.dev/api/audit"
+            disabled
+            class="rounded-lg border border-slate-800 bg-slate-950/70 px-3 py-2 text-sm text-slate-400 disabled:cursor-not-allowed disabled:opacity-70"
+          />
+        </label>
+
+        <label class="flex flex-col gap-1.5 text-xs text-slate-400">
+          Model ID（任意・空欄で Nemotron 3.5 Ultra）
+          <input
+            id="modelId"
+            type="text"
+            placeholder="nvidia/nemotron-3.5-ultra"
+            class="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100"
+          />
+        </label>
+      </div>
+
+      <p id="warn" class="hidden rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-xs text-amber-300"></p>
+
+      <div class="flex flex-wrap items-center gap-2.5">
+        <button id="runBtn" disabled class="rounded-lg bg-sky-400 px-4 py-2 text-sm font-bold text-slate-950 hover:bg-sky-300 disabled:cursor-not-allowed disabled:opacity-45">
+          監査を実行
+        </button>
+        <button id="clearBtn" type="button" class="rounded-lg border border-slate-700 px-3.5 py-2 text-sm text-slate-200 hover:bg-slate-800">
+          選択解除
+        </button>
+        <span id="status" class="text-sm text-slate-400">未選択</span>
+      </div>
+    </section>
+
+    <section id="result" class="hidden rounded-xl border border-slate-800 bg-slate-900 p-5 space-y-3 print:border-0 print:bg-white print:p-0">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-bold">監査結果</h2>
+
+        <div class="flex flex-wrap items-center gap-2 print:hidden">
+          <select id="sevFilter" class="rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-sm text-slate-100">
+            <option value="all">全深刻度</option>
+            <option value="critical">critical</option>
+            <option value="high">high</option>
+            <option value="medium">medium</option>
+            <option value="low">low</option>
+          </select>
+          <button id="mdBtn" type="button" disabled class="rounded-lg border border-slate-700 px-3 py-1.5 text-xs text-slate-200 hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-45">
+            Markdown保存
+          </button>
+          <button id="txtBtn" type="button" disabled class="rounded-lg border border-slate-700 px-3 py-1.5 text-xs text-slate-200 hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-45">
+            TXT保存
+          </button>
+          <button id="csvBtn" type="button" disabled class="rounded-lg border border-slate-700 px-3 py-1.5 text-xs text-slate-200 hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-45">
+            CSV保存
+          </button>
+          <button id="printBtn" type="button" disabled class="rounded-lg bg-sky-400 px-3 py-1.5 text-xs font-bold text-slate-950 hover:bg-sky-300 disabled:cursor-not-allowed disabled:opacity-45">
+            プリント
+          </button>
+        </div>
+      </div>
+
+      <p id="summary" class="text-sm text-slate-400 print:text-slate-700"></p>
+      <div id="list" class="space-y-2.5"></div>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
