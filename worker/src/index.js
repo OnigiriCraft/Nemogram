@@ -106,6 +106,7 @@ export default {
     if (upstream.status === 429) {
       return jsonResponse({ error: "Upstream rate limit (429). Try again later." }, 429, cors);
     }
+    const data = await upstream.json().catch(() => ({}));
 
     if (!upstream.ok) {
       const errText = await upstream.text();
@@ -114,8 +115,7 @@ export default {
       
       return jsonResponse({ error: `Upstream ${upstream.status}`, detail: errText.slice(0, 500) }, 502, cors);
     }
-
-    const data = await upstream.json().catch(() => ({}));
+    
     const rawContent = data.choices?.[0]?.message?.content ?? "";
 
     try {
