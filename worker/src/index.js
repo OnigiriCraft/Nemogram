@@ -79,6 +79,11 @@ export default {
       return jsonResponse({ error: "Secret-like pattern detected. Redact before upload." }, 422, cors);
     }
 
+    const apiKey = String(env.NVIDIA_API_KEY || "").trim().replace(/^Bearer\s+/i, "");
+    if (!apiKey) {
+      return jsonResponse({ error: "Missing NVIDIA_API_KEY secret" }, 500, cors);
+    }
+
     const allLines = content.split(/\r?\n/);
     const lines = allLines.slice(0, 400);
     const numbered = lines.map((l, i) => `${i + 1}: ${l}`).join("\n");
@@ -87,7 +92,7 @@ export default {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        "Authorization": `Bearer ${env.NVIDIA_API_KEY}`,
+        "Authorization": `Bearer ${apiKey}`,
       },
       body: JSON.stringify({
         model,
