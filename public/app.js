@@ -207,8 +207,20 @@ $(function () {
           model,
         }),
       });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+
+      const rawText = await res.text();
+      let data = {};
+      try {
+        data = rawText ? JSON.parse(rawText) : {};
+      } catch {
+        throw new Error(`HTTP ${res.status} (${res.statusText || "Error"}) 非JSON応答: ${rawText.slice(0, 160)}`);
+      }
+
+      if (!res.ok) {
+        const detail = data.detail ? ` - ${data.detail}` : "";
+        const raw = data.raw ? ` / raw: ${data.raw}` : "";
+        throw new Error(`${data.error || `HTTP ${res.status}`} (${res.statusText || "Error"})${detail}${raw}`);
+      }
 
       report = { ...data, model: data.model || model };
       const note = data.truncated ? "（先頭400行のみ送信）" : "";
@@ -218,7 +230,11 @@ $(function () {
       setExportButtonsEnabled(Boolean(data.findings && data.findings.length));
       $("#status").text("完了");
     } catch (err) {
-      $("#status").text(`失敗: ${err.message}`);
+      const msg = err && err.message ? err.message : String(err);
+      $("#status").text(`失敗: ${msg}`);
+      if (window.location.search.includes("debug=1")) {
+        window.alert(msg);
+      }
     } finally {
       $("#runBtn").prop("disabled", !selectedFile);
     }
