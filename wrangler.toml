@@ -10,5 +10,5 @@ binding = "ASSETS"
 
 [vars]
 NEMOTRON_MODEL = "nvidia/nemotron-3.5-ultra"
-ALLOWED_ORIGIN = "https://nemogram.pages.dev"
+ALLOWED_ORIGIN = "https://nemogram.onigiricraft.workers.dev"
 MAX_BYTES = "262144"
