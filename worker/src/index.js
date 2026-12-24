@@ -32,13 +32,21 @@ export default {
     const origin = request.headers.get("Origin") || "";
     const allowedOrigin = (env.ALLOWED_ORIGIN || "").trim();
     const cors = corsHeaders(origin, allowedOrigin);
+    const url = new URL(request.url);
 
     if (request.method === "OPTIONS") {
       return new Response(null, { status: 204, headers: cors });
     }
 
-    const url = new URL(request.url);
-    if (request.method !== "POST" || url.pathname !== "/api/audit") {
+    // /api/audit 以外は public/ の静的ファイル（index.html, app.js）を返す
+    if (url.pathname !== "/api/audit") {
+      if (env.ASSETS) {
+        return env.ASSETS.fetch(request);
+      }
+      return jsonResponse({ error: "Not Found" }, 404, cors);
+    }
+
+    if (request.method !== "POST") {
       return jsonResponse({ error: "Not Found" }, 404, cors);
     }
 
