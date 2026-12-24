@@ -1,4 +1,4 @@
-const DEFAULT_MODEL = "nvidia/nemotron-3.5-ultra";
+const DEFAULT_MODEL = "nvidia/nemotron-3.5-super-vl-120b-a12b";
 const SECRET_PATTERNS = [
   /nvapi-[A-Za-z0-9_-]{8,}/,
   /ghp_[A-Za-z0-9]{20,}/,
