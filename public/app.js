@@ -1,5 +1,5 @@
 $(function () {
-  const DEFAULT_API_URL = "https://nemogram-api.example.workers.dev/api/audit";
+  const DEFAULT_API_URL = "https://nemogram.onigiricraft.workers.dev/api/audit";
   const DEFAULT_MODEL = "nvidia/nemotron-3.5-ultra";
   const SECRET_RE = /(nvapi-[A-Za-z0-9_-]{8,}|ghp_[A-Za-z0-9]{20,}|-----BEGIN [A-Z ]*PRIVATE KEY-----)/;
   const SEV_BORDER = {
